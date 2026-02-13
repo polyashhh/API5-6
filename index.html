@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>КТ №6. AJAX и Fetch API, WebSockets, Server-Sent Events</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Real-Time & Fake API</h1>
+    </header>
+    <main class="dashboard">
+        <section class="card">
+            <h2>Fake API Data</h2>
+            <div class="controls">
+                <select id="resourceSelect">
+                    <option value="users">Пользователи</option>
+                    <option value="posts">Посты</option>
+                    <option value="comments">Комментарии</option>
+                    <option value="albums">Альбомы</option>
+                    <option value="todos">Задачи</option>
+                </select>
+                <button id="loadDataBtn">Загрузить</button>
+                <button id="clearDataBtn">Очистить</button>
+            </div>
+            <div class="data-container" id="apiDataContainer">
+                <p style="text-align: center; color: #7f8c8d; margin-top: 120px;">Данные появятся здесь после загрузки</p>
+            </div>
+        </section>
+        <section class="card">
+            <h2>WebSocket Chat</h2>
+            <div class="status disconnected" id="wsStatus">
+                <span class="loader"></span> Соединение устанавливается...
+            </div>
+            <div class="message-container" id="chatMessages">
+                <div class="message server">
+                    <strong>Система:</strong> Добро пожаловать в чат!
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="messageInput" placeholder="Введите сообщение..." disabled>
+                <button id="sendMessageBtn" disabled>Отправить</button>
+            </div>
+        </section>
+        <section class="card">
+            <h2>Server-Sent Events</h2>
+            <div class="status disconnected" id="sseStatus">
+                <span class="loader"></span> Соединение устанавливается...
+            </div>
+            <div class="controls">
+                <button id="connectSSEBtn">Подключиться к событиям</button>
+                <button id="disconnectSSEBtn" disabled>Отключиться</button>
+            </div>
+            <div class="message-container" id="sseMessages">
+                <div class="message server">
+                    <strong>Система:</strong> Подключитесь к Server-Sent Events для получения обновлений в реальном времени.
+                </div>
+            </div>
+        </section>
+        <section class="card">
+            <h2>Статус соединений</h2>
+            <div id="connectionStatus">
+                <p><strong>Fake API:</strong> <span class="status connected" id="apiStatus">Доступен</span></p>
+                <p><strong>WebSocket:</strong> <span class="status disconnected" id="wsConnectionStatus">Не подключен</span></p>
+                <p><strong>Server-Sent Events:</strong> <span class="status disconnected" id="sseConnectionStatus">Не подключен</span></p>
+            </div>
+            <div style="margin-top: 20px;">
+                <h3 style="color: #2c3e50; font-size: 18px; margin-bottom: 10px;">Тестирование ошибок</h3>
+                <button id="simulateErrorBtn">Симулировать ошибку API</button>
+                <p style="font-size: 14px; color: #7f8c8d; margin-top: 10px;">Проверьте обработку ошибок при недоступных сервисах</p>
+            </div>
+        </section>
+    </main>
+    <div class="notification" id="notification"></div>
+    <script src="app.js"></script>
+</body>
+</html>
